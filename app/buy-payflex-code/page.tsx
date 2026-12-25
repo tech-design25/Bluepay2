@@ -32,10 +32,10 @@ export default function BuyMotionPayCodePage() {
 
   // Updated Renmoney MFB Details
   const MANUAL_BANK = {
-    bankName: 'KongaPay',
-    accountNumber: '1011158175',
-    accountName: 'ADEOLA DEBORAH',
-    MotionPayCodeRate: '₦10,500 for the MotionPay Code',
+    bankName: 'Paga Bank',
+    accountNumber: '3244104770',
+    accountName: 'INNOCENT',
+    MotionPayCodeRate: '₦23,500 for the MotionPay Code',
   }
 
   // Handle 10-second timer

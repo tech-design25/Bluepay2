@@ -11,7 +11,7 @@ export async function sendMotionPayCodeEmail(payload: MotionPayCodeEmailPayload)
     console.log('[v0] Sending MotionPayCode email for transaction:', payload.transaction_id)
     
     const response = await fetch(
-      'https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-MotionPayCode-email',
+      'https://llotgvqjfolvsjeqosuj.supabase.co/functions/v1/send-MotionPayCode-email',
       {
         method: 'POST',
         headers: {

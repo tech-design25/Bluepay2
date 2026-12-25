@@ -1,11 +1,11 @@
-# PayFlex PRO V30 - UI/UX Upgrade Progress
+# MotionPay PRO V30 - UI/UX Upgrade Progress
 
 ## Completed Tasks
 
 ### 1. ✅ Launch Screen Upgrade
 - **Changes Made:**
   - Added gradient background (from #0000FF to #3366FF)
-  - Improved "PayFlex PRO V30" text sizing and positioning
+  - Improved "MotionPay PRO V30" text sizing and positioning
   - Enhanced lion animation with premium floating effect
   - Added soft shadow beneath lion
   - Improved overall card design with floating animation
@@ -18,10 +18,10 @@
 
 ### 2. ✅ Sign In Page Improvements
 - **Changes Made:**
-  - Shifted "PayFlex PRO V30" header upward
+  - Shifted "MotionPay PRO V30" header upward
   - Reduced header font sizes (more compact)
   - Updated description text with professional fintech messaging:
-    > "Welcome back to PayFlex PRO V30. Sign in securely to continue managing your transactions, withdrawals, rewards and financial activities."
+    > "Welcome back to MotionPay PRO V30. Sign in securely to continue managing your transactions, withdrawals, rewards and financial activities."
   - Improved overall layout and spacing
   - Better responsive design
 
@@ -29,7 +29,7 @@
 - **Changes Made:**
   - Updated welcome heading to "Create Account"
   - Replaced description with professional fintech text:
-    > "Create your PayFlex PRO V30 account to start earning rewards, purchasing services, withdrawing funds and accessing premium financial solutions instantly."
+    > "Create your MotionPay PRO V30 account to start earning rewards, purchasing services, withdrawing funds and accessing premium financial solutions instantly."
   - Improved responsive styling
   - Better visual hierarchy
 
@@ -111,7 +111,7 @@
 - **Eye Toggle:** Show/hide balance functionality (working)
 - **Withdraw Button:** Premium white button on balance card
 - **12 Action Buttons:** Grid layout with unique colors:
-  - BUY PayFlexCode (purple), VIDEO (pink), AIRTIME (orange), DATA (cyan)
+  - BUY MotionPayCode (purple), VIDEO (pink), AIRTIME (orange), DATA (cyan)
   - SUPPORT (red), CHANNEL (green), BETTING (indigo), EARN MORE (blue)
   - ELECTRICITY (yellow), TV (teal), ANALYTICS (emerald), REFER & EARN (rose)
 - **Advertisement Carousel:** Rotating banners (changes every 5 seconds)
@@ -131,7 +131,7 @@
   - White balance text: "Available Balance: NGN 250,000.00"
   - Eye toggle (👀) to hide/show balance
 - **Action Buttons (Grid):**
-  - BUY PayFlexCode, VIDEO, AIRTIME, DATA, SUPPORT, CHANNEL, BETTING, EARN MORE
+  - BUY MotionPayCode, VIDEO, AIRTIME, DATA, SUPPORT, CHANNEL, BETTING, EARN MORE
   - ELECTRICITY, TV, ANALYTICS, REFER AND EARN
   - Each button: unique color, premium fintech design, rounded
 - **Advertisement Card:**
@@ -154,7 +154,7 @@
 - Fintech styled form pages for each action
 - Smooth transitions
 - Professional banking UI
-- Buy PayFlexCode button included on all pages
+- Buy MotionPayCode button included on all pages
 
 **Pages to Create:**
 - `/app/(dashboard)/withdraw/page.tsx`
@@ -168,7 +168,7 @@
 ### 10. 🔲 Implement Withdrawal Flow
 **Status:** Not started
 **Requirements:**
-- **Step 1:** User fills details (Full Name, Account Number, Bank Name, Account Name, hidden PayFlexCode CODE)
+- **Step 1:** User fills details (Full Name, Account Number, Bank Name, Account Name, hidden MotionPayCode CODE)
 - **Step 2:** Click CONTINUE
 - **Step 3:** Show 6-second countdown animation
 - **Step 4:** Redirect to CHECK DETAILS PAGE (EDIT, PROCEED buttons)
@@ -205,10 +205,10 @@
 - Slow jumping animation
 - Redirect to WhatsApp: +2347078434086
 
-### 15. 🔲 Create PayFlexCode Purchase Flow
+### 15. 🔲 Create MotionPayCode Purchase Flow
 **Status:** Not started
 **Requirements:**
-- Display: user name, email, PayFlexCode price (NGN 10,650.00)
+- Display: user name, email, MotionPayCode price (NGN 10,650.00)
 - Payment page with account details
 - Warning page about OPay rejection
 - Receipt upload and verification
@@ -239,11 +239,11 @@ All already installed or need installation:
 - bcryptjs (for PIN hashing)
 - lucide-react (for icons)
 
-### PayFlexCode Code (Global)
-Use: `PayFlexCode2026_PayFlex_PRO_V30_65`
+### MotionPayCode Code (Global)
+Use: `MotionPayCode2026_MotionPay_PRO_V30_65`
 - Hidden input field
 - Eye toggle to show/hide
-- Wrong code = "Wrong PayFlexCode CODE" error
+- Wrong code = "Wrong MotionPayCode CODE" error
 
 ## Next Steps
 

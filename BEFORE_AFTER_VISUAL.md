@@ -151,7 +151,7 @@ Mobile (375px)
 Mobile (375px)
 ┌─────────────────────────┐
 │                         │
-│ PayFlex                 │  ← Very large (text-5xl)
+│ MotionPay                 │  ← Very large (text-5xl)
 │ PRO V30                 │  ← Large (text-4xl)
 │                         │
 │ ─────────────────────── │  ← Divider
@@ -162,7 +162,7 @@ Mobile (375px)
 │ │                       ││
 │ └───────────────────────┘│
 │                         │
-│ PayFlex PRO V30 allows  │  ← Long description
+│ MotionPay PRO V30 allows  │  ← Long description
 │ users to earn extra     │
 │ income, withdraw money, │
 │ purchase airtime...     │
@@ -186,7 +186,7 @@ Mobile (375px)
 ```
 Mobile (375px)
 ┌─────────────────────────┐
-│ PayFlex                 │  ← Smaller (text-3xl)
+│ MotionPay                 │  ← Smaller (text-3xl)
 │ PRO V30                 │
 │ ─────────────────────── │  ← Smaller divider
 │                         │

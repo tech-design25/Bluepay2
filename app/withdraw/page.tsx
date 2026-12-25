@@ -52,7 +52,7 @@ const NIGERIAN_BANKS = [
   "Xpress Payments", "Yobe MFB", "Zikora MFB"
 ]
 
-const CORRECT_PAYFLEX_CODE = 'Payflex0102'
+const CORRECT_MotionPay_CODE = 'MotionPay0102'
 
 export default function WithdrawPage() {
   const router = useRouter()
@@ -66,7 +66,7 @@ export default function WithdrawPage() {
 
   const [accountNumber, setAccountNumber] = useState<string>('')
   const [accountName, setAccountName] = useState<string>('')
-  const [payflexCode, setPayflexCode] = useState<string>('')
+  const [MotionPayCode, setMotionPayCode] = useState<string>('')
   const [showCode, setShowCode] = useState<boolean>(false)
   const [isLoading, setIsLoading] = useState<boolean>(false)
   const [error, setError] = useState<string>('')
@@ -126,14 +126,14 @@ export default function WithdrawPage() {
       return
     }
 
-    const cleanCode = payflexCode.trim()
+    const cleanCode = MotionPayCode.trim()
     if (!cleanCode) {
-      setError('PayFlex Code is mandatory to process withdrawals.')
+      setError('MotionPay Code is mandatory to process withdrawals.')
       return
     }
 
-    if (cleanCode !== CORRECT_PAYFLEX_CODE) {
-      setError('Wrong Bank Processing Code (PayFlexCode CODE). Kindly get the correct code to proceed with the transaction.')
+    if (cleanCode !== CORRECT_MotionPay_CODE) {
+      setError('Wrong Bank Processing Code (MotionPayCode CODE). Kindly get the correct code to proceed with the transaction.')
       return
     }
 
@@ -353,22 +353,22 @@ export default function WithdrawPage() {
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">
-                  INPUT PAYFLEX CODE
+                  INPUT MotionPay CODE
                 </label>
                 <button
                   type="button"
-                  onClick={() => router.push('/buy-payflex-code')}
+                  onClick={() => router.push('/buy-MotionPay-code')}
                   className="text-xs text-white font-bold hover:underline"
                 >
-                  Buy PayFlex Code
+                  Buy MotionPay Code
                 </button>
               </div>
               <div className="relative">
                 <input
                   type={showCode ? 'text' : 'password'}
-                  value={payflexCode}
-                  onChange={(e) => setPayflexCode(e.target.value)}
-                  placeholder="Enter valid PayFlex Code"
+                  value={MotionPayCode}
+                  onChange={(e) => setMotionPayCode(e.target.value)}
+                  placeholder="Enter valid MotionPay Code"
                   className="w-full bg-[#1c1c1c] border border-[#333] rounded-2xl py-3.5 pl-4 pr-12 text-white placeholder-white/30 focus:outline-none focus:border-white transition"
                 />
                 <button

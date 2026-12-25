@@ -116,7 +116,7 @@ export default function SignInPage() {
           <div>
             <div className="text-center mb-6 sm:mb-8">
               <h1 className="text-2xl sm:text-4xl font-bold mb-2 sm:mb-3">
-                Sign in to PayFlex
+                Sign in to MotionPay
               </h1>
               <p className="text-xs sm:text-sm text-white/60 leading-relaxed">
                 Enter your email address to access your account securely.

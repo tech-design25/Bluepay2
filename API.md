@@ -1,6 +1,6 @@
-# PayFlex DIGITAL - API Documentation
+# MotionPay DIGITAL - API Documentation
 
-Complete API reference for PayFlex DIGITAL backend endpoints.
+Complete API reference for MotionPay DIGITAL backend endpoints.
 
 ## Base URL
 

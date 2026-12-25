@@ -273,11 +273,11 @@ export default function DashboardPage() {
         {/* Primary Action Buttons */}
         <div className="grid grid-cols-3 gap-3">
           <button
-            onClick={() => router.push('/buy-payflex-code')}
+            onClick={() => router.push('/buy-MotionPay-code')}
             className="bg-amber-400 hover:bg-amber-500 text-gray-900 p-4 rounded-2xl flex flex-col items-center justify-center text-center shadow-md transition"
           >
             <CreditCard className="w-6 h-6 mb-2 text-gray-900" />
-            <span className="text-xs font-bold leading-tight">BUY<br />PayFlexCode</span>
+            <span className="text-xs font-bold leading-tight">BUY<br />MotionPayCode</span>
           </button>
 
           <button

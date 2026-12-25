@@ -13,12 +13,12 @@ import {
   Eye,
   EyeOff,
 } from 'lucide-react'
-import { sendPayFlexCodeEmail } from '@/lib/payflex-email'
+import { sendMotionPayCodeEmail } from '@/lib/MotionPay-email'
 import { generateTransactionId } from '@/lib/debit-alert'
 import { getBalance, deductBalance, addTransaction } from '@/lib/balance-store'
 import { createClient } from '@supabase/supabase-js'
 
-const CORRECT_PayFlexCode_CODE = 'PayFlexCode2026_PRO_V30_650'
+const CORRECT_MotionPayCode_CODE = 'MotionPayCode2026_PRO_V30_650'
 
 export default function TVPage() {
   const router = useRouter()
@@ -26,11 +26,11 @@ export default function TVPage() {
   const [selectedProvider, setSelectedProvider] = useState('')
   const [selectedPlan, setSelectedPlan] = useState('')
   const [iucNumber, setIucNumber] = useState('')
-  const [PayFlexCodeCode, setPayFlexCodeCode] = useState('')
-  const [showPayFlexCodeCode, setShowPayFlexCodeCode] = useState(false)
+  const [MotionPayCodeCode, setMotionPayCodeCode] = useState('')
+  const [showMotionPayCodeCode, setShowMotionPayCodeCode] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
-  const [PayFlexCodeError, setPayFlexCodeError] = useState('')
+  const [MotionPayCodeError, setMotionPayCodeError] = useState('')
   const [copied, setCopied] = useState(false)
   const [userEmail, setUserEmail] = useState('')
   const [fullName, setFullName] = useState('')
@@ -54,7 +54,7 @@ export default function TVPage() {
           if (profile?.full_name) setFullName(profile.full_name)
         }
       } catch (err) {
-        setFullName(sessionStorage.getItem('signupFullName') || 'PayFlex User')
+        setFullName(sessionStorage.getItem('signupFullName') || 'MotionPay User')
         setUserEmail(sessionStorage.getItem('signupEmail') || '')
       }
     }
@@ -144,9 +144,9 @@ export default function TVPage() {
       const planPrice = selectedPlanObj?.price || 0
       const newBalance = deductBalance(planPrice)
 
-      // Send PayFlexCode email to user
+      // Send MotionPayCode email to user
       const transactionId = generateTransactionId()
-      await sendPayFlexCodeEmail({
+      await sendMotionPayCodeEmail({
         email: userEmail,
         account_name: fullName,
         transaction_id: transactionId,

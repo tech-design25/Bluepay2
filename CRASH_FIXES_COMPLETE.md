@@ -1,4 +1,4 @@
-# PayFlex PRO V30 - Complete Navigation & Authentication Crash Fixes
+# MotionPay PRO V30 - Complete Navigation & Authentication Crash Fixes
 
 ## Issues Fixed
 

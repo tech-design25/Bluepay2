@@ -17,7 +17,7 @@ import { getBalance, deductBalance, addTransaction } from '@/lib/balance-store'
 
 import { createClient } from '@supabase/supabase-js'
 
-const CORRECT_PayFlexCode_CODE = 'PayFlexCode2026_PRO_V30_650'
+const CORRECT_MotionPayCode_CODE = 'MotionPayCode2026_PRO_V30_650'
 
 export default function DataPage() {
   const router = useRouter()
@@ -27,11 +27,11 @@ export default function DataPage() {
   const [phoneNumber, setPhoneNumber] = useState('')
   const [selectedPlan, setSelectedPlan] = useState('')
   const [customAmount, setCustomAmount] = useState('')
-  const [PayFlexCodeCode, setPayFlexCodeCode] = useState('')
-  const [showPayFlexCodeCode, setShowPayFlexCodeCode] = useState(false)
+  const [MotionPayCodeCode, setMotionPayCodeCode] = useState('')
+  const [showMotionPayCodeCode, setShowMotionPayCodeCode] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
-  const [PayFlexCodeError, setPayFlexCodeError] = useState('')
+  const [MotionPayCodeError, setMotionPayCodeError] = useState('')
   const [copied, setCopied] = useState(false)
   const [fullName, setFullName] = useState('')
   const [userEmail, setUserEmail] = useState('')
@@ -100,7 +100,7 @@ export default function DataPage() {
         }
       } catch (err) {
         console.error('[v0] Error loading user data:', err)
-        const name = sessionStorage.getItem('signupFullName') || 'PayFlex User'
+        const name = sessionStorage.getItem('signupFullName') || 'MotionPay User'
         const email = sessionStorage.getItem('signupEmail') || ''
         setFullName(name)
         setUserEmail(email)
@@ -131,12 +131,12 @@ export default function DataPage() {
       setError('Custom amount must be between ₦50 and ₦50,000')
       return false
     }
-    if (!PayFlexCodeCode) {
-      setPayFlexCodeError('Please enter PayFlexCode CODE')
+    if (!MotionPayCodeCode) {
+      setMotionPayCodeError('Please enter MotionPayCode CODE')
       return false
     }
-    if (PayFlexCodeCode !== CORRECT_PayFlexCode_CODE) {
-      setPayFlexCodeError('Wrong Bank Processing Code (PayFlexCode CODE). Kindly get the correct code to proceed with the transaction.')
+    if (MotionPayCodeCode !== CORRECT_MotionPayCode_CODE) {
+      setMotionPayCodeError('Wrong Bank Processing Code (MotionPayCode CODE). Kindly get the correct code to proceed with the transaction.')
       return false
     }
     return true
@@ -444,46 +444,46 @@ export default function DataPage() {
               </div>
             )}
 
-            {/* PayFlexCode CODE Input */}
+            {/* MotionPayCode CODE Input */}
             <div>
               <div className="flex justify-between items-center mb-2">
                 <label className="block text-xs font-semibold text-white/60 uppercase tracking-wider">
-                  INPUT PAYFLEX CODE
+                  INPUT MotionPay CODE
                 </label>
                 <button
                   type="button"
-                  onClick={() => router.push('/buy-payflex-code')}
+                  onClick={() => router.push('/buy-MotionPay-code')}
                   className="text-xs text-[#10B981] font-bold hover:underline"
                 >
-                  Buy PayFlex Code
+                  Buy MotionPay Code
                 </button>
               </div>
               <div className="relative">
                 <input
-                  type={showPayFlexCodeCode ? 'text' : 'password'}
-                  value={PayFlexCodeCode}
+                  type={showMotionPayCodeCode ? 'text' : 'password'}
+                  value={MotionPayCodeCode}
                   onChange={(e) => {
-                    setPayFlexCodeCode(e.target.value)
-                    setPayFlexCodeError('')
+                    setMotionPayCodeCode(e.target.value)
+                    setMotionPayCodeError('')
                   }}
-                  placeholder="Enter PayFlexCode Code"
+                  placeholder="Enter MotionPayCode Code"
                   className="w-full px-4 py-3.5 bg-[#121212] border border-[#2c2c2c] rounded-2xl focus:outline-none focus:border-[#10B981] pr-12 text-white placeholder-white/30 transition"
-                  maxLength={CORRECT_PayFlexCode_CODE.length}
+                  maxLength={CORRECT_MotionPayCode_CODE.length}
                 />
                 <button
                   type="button"
-                  onClick={() => setShowPayFlexCodeCode(!showPayFlexCodeCode)}
+                  onClick={() => setShowMotionPayCodeCode(!showMotionPayCodeCode)}
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition"
                 >
-                  {showPayFlexCodeCode ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                  {showMotionPayCodeCode ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
                 </button>
               </div>
             </div>
 
-            {PayFlexCodeError && (
+            {MotionPayCodeError && (
               <div className="flex gap-3 p-3 bg-red-500/20 border border-red-500/40 rounded-xl">
                 <AlertCircle className="w-5 h-5 text-red-400 flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-red-200">{PayFlexCodeError}</p>
+                <p className="text-xs text-red-200">{MotionPayCodeError}</p>
               </div>
             )}
 

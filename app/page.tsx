@@ -18,7 +18,7 @@ export default function WelcomePage() {
     <div className="min-h-screen bg-[#121212] flex flex-col items-center justify-between px-6 py-10 text-white">
       <div className="w-full flex flex-col items-center pt-8">
         <h1 className="text-3xl font-extrabold tracking-wider mb-1 text-white">
-          PayFlex
+          MotionPay
         </h1>
         <div className="w-12 h-1 bg-blue-500 rounded-full"></div>
       </div>
@@ -27,7 +27,7 @@ export default function WelcomePage() {
         <div className="relative w-44 h-44 mb-6 rounded-2xl overflow-hidden shadow-inner border border-white/10 flex items-center justify-center bg-black">
           <Image
             src="/3FB9F6B0-1D1D-4DFA-AEAA-6315916251DC.png"
-            alt="PayFlex Logo"
+            alt="MotionPay Logo"
             width={160}
             height={160}
             className="object-contain"
@@ -35,7 +35,7 @@ export default function WelcomePage() {
           />
         </div>
         <p className="text-sm font-medium leading-relaxed text-white/70">
-          PayFlex allows users to earn extra income, withdraw money, purchase airtime and data, and generate personal PayFlex Code instantly.
+          MotionPay allows users to earn extra income, withdraw money, purchase airtime and data, and generate personal MotionPay Code instantly.
         </p>
       </div>
 

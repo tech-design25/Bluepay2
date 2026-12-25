@@ -1,8 +1,8 @@
-# PayFlex PRO V30 - Supabase Integration Complete
+# MotionPay PRO V30 - Supabase Integration Complete
 
 ## Summary of Fixes and Integrations
 
-All PayFlex PRO V30 services are now fully integrated with Supabase wallets and transactions tables.
+All MotionPay PRO V30 services are now fully integrated with Supabase wallets and transactions tables.
 
 ### 1. Balance System ✅
 - Dashboard loads balance from `wallets.balance` (Supabase source of truth)
@@ -25,7 +25,7 @@ All PayFlex PRO V30 services are now fully integrated with Supabase wallets and 
 - Proper error handling for payment failures
 
 ### 4. TV Subscription Page ✅
-- PayFlexCode CODE removed from subscription summary (kept in form for validation)
+- MotionPayCode CODE removed from subscription summary (kept in form for validation)
 - Transaction recording added with type: 'tv'
 - Balance integration complete
 - Real-time sync with dashboard

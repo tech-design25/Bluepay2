@@ -1,4 +1,4 @@
-# PayFlex Balance Display Fix - Implementation Summary
+# MotionPay Balance Display Fix - Implementation Summary
 
 ## Problem Fixed
 Dashboard was displaying NGN 0.00 after implementing real-time balance deduction because:

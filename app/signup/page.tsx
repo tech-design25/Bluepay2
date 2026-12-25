@@ -105,7 +105,7 @@ export default function SignupPage() {
             Create Account
           </h1>
           <p className="text-xs sm:text-sm text-white drop-shadow-lg leading-relaxed">
-            Create your PayFlex account to start earning rewards, purchasing services, withdrawing funds and accessing premium financial solutions instantly.
+            Create your MotionPay account to start earning rewards, purchasing services, withdrawing funds and accessing premium financial solutions instantly.
           </p>
         </div>
 

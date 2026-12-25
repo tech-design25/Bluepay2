@@ -1,6 +1,6 @@
-# Supabase Setup Guide for PayFlex
+# Supabase Setup Guide for MotionPay
 
-This guide helps you set up Supabase for transaction logging and debit alerts in the PayFlex application.
+This guide helps you set up Supabase for transaction logging and debit alerts in the MotionPay application.
 
 ## Prerequisites
 
@@ -108,9 +108,9 @@ const resend = new Resend(process.env.RESEND_API_KEY)
 
 // In your POST handler:
 const { data, error } = await resend.emails.send({
-  from: 'noreply@PayFlex.com',
+  from: 'noreply@MotionPay.com',
   to: email,
-  subject: `PayFlex Transaction Alert - ₦${parseFloat(amount).toLocaleString()}`,
+  subject: `MotionPay Transaction Alert - ₦${parseFloat(amount).toLocaleString()}`,
   html: `<h2>Transaction Alert</h2><p>Amount: ₦${amount}</p>`,
 })
 ```
@@ -147,7 +147,7 @@ Returns array of transactions for the user.
   "fullName": "John Doe",
   "amount": "5000",
   "type": "withdraw",
-  "transactionCode": "PayFlexCode2026_PRO_V30_650"
+  "transactionCode": "MotionPayCode2026_PRO_V30_650"
 }
 ```
 
@@ -162,4 +162,4 @@ Returns array of transactions for the user.
 
 For issues or questions:
 - Supabase Docs: https://supabase.com/docs
-- PayFlex GitHub Issues: [your-repo-url]
+- MotionPay GitHub Issues: [your-repo-url]

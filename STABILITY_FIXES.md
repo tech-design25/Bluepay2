@@ -1,4 +1,4 @@
-# PayFlex PRO V30 - Stability Fixes Complete
+# MotionPay PRO V30 - Stability Fixes Complete
 
 ## Summary
 All runtime errors and app crashes have been fixed. The application now uses demo/mock wallet balance logic instead of complex Supabase wallet deductions, ensuring stability and reliability.
@@ -33,7 +33,7 @@ All runtime errors and app crashes have been fixed. The application now uses dem
 - **Supabase Used For**:
   - Authentication (login/signup)
   - User profiles
-  - Email functions (send-debit-alert, send-PayFlexCode-email)
+  - Email functions (send-debit-alert, send-MotionPayCode-email)
   - Referral system
 
 - **Demo/Mock Used For**:
@@ -43,8 +43,8 @@ All runtime errors and app crashes have been fixed. The application now uses dem
 
 ### 5. Email Integration
 - After successful transactions: `send-debit-alert` Edge Function invoked
-- After successful PayFlexCode purchase: `send-PayFlexCode-email` Edge Function invoked
-- No immediate PayFlexCode code sent - user receives notification about generation
+- After successful MotionPayCode purchase: `send-MotionPayCode-email` Edge Function invoked
+- No immediate MotionPayCode code sent - user receives notification about generation
 
 ### 6. Recent Transactions
 - Visually updated after successful transactions
@@ -65,7 +65,7 @@ All runtime errors and app crashes have been fixed. The application now uses dem
 6. After electricity: Balance visually reduces
 7. After TV subscription: Balance visually reduces
 8. Debit alert emails sent via Edge Function
-9. PayFlexCode confirmation emails sent separately
+9. MotionPayCode confirmation emails sent separately
 
 ## Notes
 - Balance does NOT persist after refresh/logout (demo mode)

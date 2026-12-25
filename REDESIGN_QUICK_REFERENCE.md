@@ -1,4 +1,4 @@
-# PayFlex V30 Redesign - Quick Reference
+# MotionPay V30 Redesign - Quick Reference
 
 ## What Changed
 
@@ -8,7 +8,7 @@
 3. **Responsiveness** - Font sizes, icons, and spacing optimized for Android
 
 ### Payment Flow Enhancements
-1. **6-Second Countdown** - Added before PayFlexCode payment verification success
+1. **6-Second Countdown** - Added before MotionPayCode payment verification success
 2. **Better Success Page** - Displays user details, email, amount, transaction ID
 3. **Dynamic Content** - Uses actual user data instead of static values
 

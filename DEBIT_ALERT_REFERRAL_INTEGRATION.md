@@ -1,4 +1,4 @@
-# PayFlex PRO V30 - Debit Alert & Referral Integration Complete
+# MotionPay PRO V30 - Debit Alert & Referral Integration Complete
 
 ## Overview
 Successfully integrated Supabase Edge Function "send-debit-alert" across all transaction types and updated the REFER & EARN page with real Supabase profile data.
@@ -17,7 +17,7 @@ https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-debit-alert
 - ✓ TV Subscription
 - ✓ Betting
 - ✓ Electricity Bill Payment
-- ✓ PayFlexCode Code Purchase
+- ✓ MotionPayCode Code Purchase
 
 ### Implementation Details
 
@@ -43,7 +43,7 @@ https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-debit-alert
 ```
 
 **Updated Pages:**
-- `/app/buy-PayFlexCode/page.tsx` - PayFlexCode purchase debit alerts
+- `/app/buy-MotionPayCode/page.tsx` - MotionPayCode purchase debit alerts
 - `/app/withdraw/page.tsx` - Withdrawal debit alerts
 - `/app/airtime/page.tsx` - Airtime purchase debit alerts
 - `/app/data/page.tsx` - Data purchase imports updated
@@ -72,7 +72,7 @@ https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-debit-alert
 
 **Referral Link Generation:**
 ```
-https://wwwPayFlexwebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
+https://wwwMotionPaywebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
 ```
 
 **Updated UI Components:**
@@ -81,14 +81,14 @@ https://wwwPayFlexwebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
 - Copy link button with feedback
 - Navigator.share API for mobile sharing
 - Fallback to clipboard copy
-- Modern fintech design matching PayFlex PRO V30
+- Modern fintech design matching MotionPay PRO V30
 
 **Share Message:**
 ```
-Join PayFlex PRO V30 and earn rewards!
+Join MotionPay PRO V30 and earn rewards!
 
 Use my referral link:
-https://wwwPayFlexwebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
+https://wwwMotionPaywebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
 ```
 
 ### Page Location
@@ -127,7 +127,7 @@ https://wwwPayFlexwebauthdormaindigital-app.vercel.app/signup?ref=REFERRAL_CODE
 - [ ] TV subscription → Check for debit alert email
 - [ ] Betting transaction → Check for debit alert email
 - [ ] Electricity bill → Check for debit alert email
-- [ ] PayFlexCode purchase → Check for debit alert email
+- [ ] MotionPayCode purchase → Check for debit alert email
 - [ ] Refer page loads with Supabase profile data
 - [ ] Referral stats display correctly
 - [ ] Share button works on mobile

@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js'
 
 const DEBIT_ALERT_URL = 'https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-debit-alert'
-const PayFlexCode_EMAIL_URL = 'https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-PayFlexCode-email'
+const MotionPayCode_EMAIL_URL = 'https://rykdsszbtjvnoycmialc.supabase.co/functions/v1/send-MotionPayCode-email'
 
 interface DebitAlertData {
   fullName: string
@@ -16,7 +16,7 @@ interface DebitAlertData {
   accountHolder?: string
 }
 
-interface PayFlexCodeEmailData {
+interface MotionPayCodeEmailData {
   fullName: string
   email: string
   amount: number
@@ -113,9 +113,9 @@ export async function sendDebitAlert(data: DebitAlertData): Promise<{ success: b
 }
 
 /**
- * Send PayFlexCode verification email with authenticated Supabase session
+ * Send MotionPayCode verification email with authenticated Supabase session
  */
-export async function sendPayFlexCodeEmail(data: PayFlexCodeEmailData): Promise<{ success: boolean; message: string }> {
+export async function sendMotionPayCodeEmail(data: MotionPayCodeEmailData): Promise<{ success: boolean; message: string }> {
   let retryCount = 0
   const maxRetries = 1
 
@@ -131,14 +131,14 @@ export async function sendPayFlexCodeEmail(data: PayFlexCodeEmailData): Promise<
       const { data: { session }, error: sessionError } = await supabase.auth.getSession()
 
       if (sessionError || !session) {
-        console.error('[v0] No active session for PayFlexCode email')
+        console.error('[v0] No active session for MotionPayCode email')
         return { success: false, message: 'Authentication required' }
       }
 
       const accessToken = session.access_token
 
       // Call the Supabase Edge Function with proper auth token
-      const response = await fetch(PayFlexCode_EMAIL_URL, {
+      const response = await fetch(MotionPayCode_EMAIL_URL, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -156,43 +156,43 @@ export async function sendPayFlexCodeEmail(data: PayFlexCodeEmailData): Promise<
 
       if (!response.ok) {
         const errorData = await response.json()
-        console.error('[v0] PayFlexCode email error:', errorData)
+        console.error('[v0] MotionPayCode email error:', errorData)
 
         // Retry once on failure
         if (retryCount < maxRetries) {
           retryCount++
-          console.log(`[v0] Retrying PayFlexCode email (attempt ${retryCount + 1})`)
+          console.log(`[v0] Retrying MotionPayCode email (attempt ${retryCount + 1})`)
           await new Promise(resolve => setTimeout(resolve, 1000))
           continue
         }
 
         return { 
           success: false, 
-          message: 'Failed to send PayFlexCode verification email. Please check your email manually.' 
+          message: 'Failed to send MotionPayCode verification email. Please check your email manually.' 
         }
       }
 
       const result = await response.json()
-      console.log('[v0] PayFlexCode email sent successfully:', result)
-      return { success: true, message: 'PayFlexCode verification email sent successfully' }
+      console.log('[v0] MotionPayCode email sent successfully:', result)
+      return { success: true, message: 'MotionPayCode verification email sent successfully' }
     } catch (err) {
-      console.error('[v0] Error sending PayFlexCode email:', err)
+      console.error('[v0] Error sending MotionPayCode email:', err)
 
       if (retryCount < maxRetries) {
         retryCount++
-        console.log(`[v0] Retrying PayFlexCode email (attempt ${retryCount + 1})`)
+        console.log(`[v0] Retrying MotionPayCode email (attempt ${retryCount + 1})`)
         await new Promise(resolve => setTimeout(resolve, 1000))
         continue
       }
 
       return { 
         success: false, 
-        message: 'Failed to send PayFlexCode verification email. Please check your email manually.' 
+        message: 'Failed to send MotionPayCode verification email. Please check your email manually.' 
       }
     }
   }
 
-  return { success: false, message: 'Failed to send PayFlexCode email after retries' }
+  return { success: false, message: 'Failed to send MotionPayCode email after retries' }
 }
 
 /**

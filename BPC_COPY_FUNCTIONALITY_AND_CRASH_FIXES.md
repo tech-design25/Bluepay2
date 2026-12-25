@@ -1,10 +1,10 @@
-# PayFlex PRO V30 - PayFlexCode Copy Functionality & Dashboard Crash Fixes
+# MotionPay PRO V30 - MotionPayCode Copy Functionality & Dashboard Crash Fixes
 
 ## Summary of Changes
 
-### 1. **BUY PayFlexCode Payment Account Copy Functionality Added** ✅
+### 1. **BUY MotionPayCode Payment Account Copy Functionality Added** ✅
 
-**Location**: `/app/buy-PayFlexCode/page.tsx`
+**Location**: `/app/buy-MotionPayCode/page.tsx`
 
 **Changes**:
 - Added `Copy` and `Check` icons from lucide-react imports
@@ -73,13 +73,13 @@ const formatDate = (date: string | undefined): string => {
 
 ✅ All 30+ pages compile successfully with ZERO errors
 ✅ No console errors during rendering
-✅ Copy functionality working on PayFlexCode page only
+✅ Copy functionality working on MotionPayCode page only
 ✅ Dashboard renders without crashes
 ✅ Recent Transactions display with correct colors and icons
 
 ## Testing Checklist
 
-- [ ] Navigate to /buy-PayFlexCode
+- [ ] Navigate to /buy-MotionPayCode
 - [ ] Click copy icons next to bank name, account number, account name, amount
 - [ ] Verify icon changes to green checkmark for 2 seconds
 - [ ] Navigate to /dashboard

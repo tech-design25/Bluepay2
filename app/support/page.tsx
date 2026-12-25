@@ -6,8 +6,8 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Mail, Send, CheckCircle2 } from 'lucide-react'
 
-const SUPPORT_EMAIL = 'Payflexcompany@gmail.com'
-const TELEGRAM_HANDLE = 'Payflexsupport'
+const SUPPORT_EMAIL = 'MotionPaycompany@gmail.com'
+const TELEGRAM_HANDLE = 'MotionPaysupport'
 
 export default function SupportPage() {
   const router = useRouter()
@@ -128,7 +128,7 @@ export default function SupportPage() {
                   <option value="Transaction Issue" className="bg-[#121212] text-white">Transaction Issue</option>
                   <option value="Withdrawal Delay" className="bg-[#121212] text-white">Withdrawal Delay</option>
                   <option value="Account Verification" className="bg-[#121212] text-white">Account Verification</option>
-                  <option value="PayFlex Code Issue" className="bg-[#121212] text-white">FlexPay Code Issue</option>
+                  <option value="MotionPay Code Issue" className="bg-[#121212] text-white">FlexPay Code Issue</option>
                   <option value="Other" className="bg-[#121212] text-white">Other</option>
                 </select>
               </div>

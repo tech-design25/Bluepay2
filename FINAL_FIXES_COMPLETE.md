@@ -1,4 +1,4 @@
-# PayFlex PRO V30 - Final Fixes Complete
+# MotionPay PRO V30 - Final Fixes Complete
 
 ## Dashboard Error Fixes
 

@@ -18,7 +18,7 @@ import {
   Headphones,
 } from 'lucide-react'
 
-export default function BuyPayFlexCodePage() {
+export default function BuyMotionPayCodePage() {
   const router = useRouter()
   const [showWarningModal, setShowWarningModal] = useState(true)
   const [copiedAccount, setCopiedAccount] = useState(false)
@@ -35,7 +35,7 @@ export default function BuyPayFlexCodePage() {
     bankName: 'KongaPay',
     accountNumber: '1011158175',
     accountName: 'ADEOLA DEBORAH',
-    PayFlexCodeRate: '₦10,500 for the PayFlex Code',
+    MotionPayCodeRate: '₦10,500 for the MotionPay Code',
   }
 
   // Handle 10-second timer
@@ -200,7 +200,7 @@ export default function BuyPayFlexCodePage() {
           <button onClick={() => router.back()} className="p-1 text-white/80 hover:text-white">
             <ArrowLeft className="w-5 h-5 text-white" />
           </button>
-          <h1 className="text-base font-bold text-white">Buy PayFlex Code</h1>
+          <h1 className="text-base font-bold text-white">Buy MotionPay Code</h1>
           <div className="w-5" />
         </div>
       </header>
@@ -219,8 +219,8 @@ export default function BuyPayFlexCodePage() {
         {/* Pricing Details */}
         <div className="bg-[#181818] rounded-xl p-3 border border-[#2a2a2a] shadow-sm">
           <div className="flex justify-between items-center text-xs">
-            <span className="text-white/60 font-medium">PayFlex Rate</span>
-            <span className="font-bold text-white text-sm">{MANUAL_BANK.PayFlexCodeRate}</span>
+            <span className="text-white/60 font-medium">MotionPay Rate</span>
+            <span className="font-bold text-white text-sm">{MANUAL_BANK.MotionPayCodeRate}</span>
           </div>
         </div>
 

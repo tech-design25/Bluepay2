@@ -3,30 +3,30 @@
 import { useState } from 'react'
 import { Eye, EyeOff } from 'lucide-react'
 
-const CORRECT_PayFlexCode_CODE = 'PayFlexCode2026_PRO_V30_650'
+const CORRECT_MotionPayCode_CODE = 'MotionPayCode2026_PRO_V30_650'
 
-interface PayFlexCodeCodeInputProps {
+interface MotionPayCodeCodeInputProps {
   onValidation: (isValid: boolean) => void
   onCodeChange?: (code: string) => void
 }
 
-export function PayFlexCodeCodeInput({ onValidation, onCodeChange }: PayFlexCodeCodeInputProps) {
-  const [PayFlexCodeCode, setPayFlexCodeCode] = useState('')
+export function MotionPayCodeCodeInput({ onValidation, onCodeChange }: MotionPayCodeCodeInputProps) {
+  const [MotionPayCodeCode, setMotionPayCodeCode] = useState('')
   const [showCode, setShowCode] = useState(false)
   const [error, setError] = useState('')
 
   const handleCodeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value
-    setPayFlexCodeCode(value)
+    setMotionPayCodeCode(value)
     setError('')
     onCodeChange?.(value)
 
     // Validate on change
-    if (value.length === CORRECT_PayFlexCode_CODE.length) {
-      if (value === CORRECT_PayFlexCode_CODE) {
+    if (value.length === CORRECT_MotionPayCode_CODE.length) {
+      if (value === CORRECT_MotionPayCode_CODE) {
         onValidation(true)
       } else {
-        setError('Wrong Bank Processing Code (PayFlexCode CODE). Kindly get the correct code to proceed with the transaction.')
+        setError('Wrong Bank Processing Code (MotionPayCode CODE). Kindly get the correct code to proceed with the transaction.')
         onValidation(false)
       }
     } else {
@@ -36,15 +36,15 @@ export function PayFlexCodeCodeInput({ onValidation, onCodeChange }: PayFlexCode
 
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-semibold text-gray-900">INPUT PayFlexCode CODE</label>
+      <label className="block text-sm font-semibold text-gray-900">INPUT MotionPayCode CODE</label>
       <div className="relative">
         <input
           type={showCode ? 'text' : 'password'}
-          value={PayFlexCodeCode}
+          value={MotionPayCodeCode}
           onChange={handleCodeChange}
-          placeholder="Enter PayFlexCode Code"
+          placeholder="Enter MotionPayCode Code"
           className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 pr-10"
-          maxLength={CORRECT_PayFlexCode_CODE.length}
+          maxLength={CORRECT_MotionPayCode_CODE.length}
         />
         <button
           type="button"
@@ -62,10 +62,10 @@ export function PayFlexCodeCodeInput({ onValidation, onCodeChange }: PayFlexCode
       )}
 
       <button
-        onClick={() => window.location.href = '/buy-PayFlexCode'}
+        onClick={() => window.location.href = '/buy-MotionPayCode'}
         className="text-blue-600 hover:text-blue-700 text-sm font-semibold"
       >
-        Buy PayFlexCode
+        Buy MotionPayCode
       </button>
     </div>
   )

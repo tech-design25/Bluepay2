@@ -1,6 +1,6 @@
 ================================================================================
                     AUTHENTICATION IMPROVEMENTS SUMMARY
-                          PayFlex PRO V30 - May 2026
+                          MotionPay PRO V30 - May 2026
 ================================================================================
 
 PROJECT STATUS: ✅ COMPLETE & READY FOR TESTING

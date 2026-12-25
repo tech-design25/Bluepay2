@@ -6,7 +6,7 @@ import { Send, MessageCircle, BellRing, X } from 'lucide-react'
 export default function ChannelNotificationModal() {
   const [isOpen, setIsOpen] = useState(true)
 
-  const telegramUrl = 'https://t.me/payflexdigitalmine'
+  const telegramUrl = 'https://t.me/MotionPaydigitalmine'
   const whatsappUrl = 'https://whatsapp.com/channel/0029Vb9knxOBqbr5BnIGMw1u'
 
   if (!isOpen) return null
@@ -35,7 +35,7 @@ export default function ChannelNotificationModal() {
 
         {/* Message */}
         <p className="text-xs text-white/70 font-medium leading-relaxed">
-          Join our official Telegram and WhatsApp channels for the latest news, updates, and notifications on the PayFlex platform.
+          Join our official Telegram and WhatsApp channels for the latest news, updates, and notifications on the MotionPay platform.
         </p>
 
         {/* Action Buttons */}

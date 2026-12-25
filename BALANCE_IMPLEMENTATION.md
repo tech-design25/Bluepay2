@@ -1,4 +1,4 @@
-# PayFlex PRO - Real-Time Balance Deduction Implementation Complete
+# MotionPay PRO - Real-Time Balance Deduction Implementation Complete
 
 ## ✅ Successfully Implemented Features
 

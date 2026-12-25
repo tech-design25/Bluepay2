@@ -29,7 +29,7 @@ export default function SocialPage() {
         
         <h2 className="text-2xl font-bold text-white mb-2">Coming Soon</h2>
         <p className="text-white/60 text-sm max-w-xs mb-8">
-          We are building an exciting new social and community experience for PayFlex users. Stay tuned!
+          We are building an exciting new social and community experience for MotionPay users. Stay tuned!
         </p>
 
         <button

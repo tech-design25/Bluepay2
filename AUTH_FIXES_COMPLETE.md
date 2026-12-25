@@ -1,4 +1,4 @@
-# PayFlex PRO V30 - Authentication Fixes Complete
+# MotionPay PRO V30 - Authentication Fixes Complete
 
 ## Fixed Authentication Errors
 
@@ -11,7 +11,7 @@ All "User not authenticated. Please try again." errors have been removed from tr
 4. **Betting Page** - Remove userId authentication check
 5. **Electricity Payment** - Remove auth validation
 6. **Earn More Page** - Remove user loaded check
-7. **TV Subscription** - Added PayFlexCode email function
+7. **TV Subscription** - Added MotionPayCode email function
 
 ## Implementation Summary
 
@@ -34,10 +34,10 @@ All "User not authenticated. Please try again." errors have been removed from tr
 - ✅ Send debit alert via Supabase Edge Function: `send-debit-alert`
   - Triggers after: withdrawal, airtime, data, betting, electricity transactions
   - Passes: email, amount, transaction type, transaction ID
-- ✅ Send PayFlexCode email via Supabase Edge Function: `send-PayFlexCode-email`
+- ✅ Send MotionPayCode email via Supabase Edge Function: `send-MotionPayCode-email`
   - Triggers after TV subscription purchase
-  - Sends thank-you email (does NOT send final PayFlexCode code immediately)
-  - Informs user PayFlexCode is being generated
+  - Sends thank-you email (does NOT send final MotionPayCode code immediately)
+  - Informs user MotionPayCode is being generated
 
 ### Transaction Flow:
 1. User navigates to transaction page (withdraw, airtime, data, etc.)

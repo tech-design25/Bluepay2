@@ -6,8 +6,8 @@ import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft, Mail, Send, CheckCircle2 } from 'lucide-react'
 
-const SUPPORT_EMAIL = 'MotionPaycompany@gmail.com'
-const TELEGRAM_HANDLE = 'MotionPaysupport'
+const SUPPORT_EMAIL = 'motionpaysite@gmail.com'
+const TELEGRAM_HANDLE = 'MotionPayCustomerServices'
 
 export default function SupportPage() {
   const router = useRouter()

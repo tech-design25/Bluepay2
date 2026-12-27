@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
 
     if (error) {
       console.error('[v0] Supabase signInWithOtp error:', error)
-      
+
       // Friendly message when an unregistered email attempts to sign in
       const errorMessage =
         !isSignUp && error.message.toLowerCase().includes('sign up')
@@ -49,7 +49,8 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Verification code sent to your email,check your spam or promotion if you cannot find the code in your inbox',
+      message:
+        'Verification code sent! Check your Spam or Promotions folder if you cannot find it in your inbox.',
       maskedEmail: email.replace(/(.{2})(.*)(@.*)/, '$1***$3'),
     })
   } catch (error) {

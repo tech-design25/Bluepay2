@@ -32,7 +32,10 @@ export default function SignInPage() {
 
       if (data.success) {
         setStep('verify')
-        setMessage('Check your email for the 6-digit code!')
+        setMessage(
+          data.message ||
+            'Check Spam or promotions if you cannot find the code in your email inbox'
+        )
       } else {
         setMessage(data.error || 'Account not found. Please sign up first.')
       }
@@ -195,21 +198,25 @@ export default function SignInPage() {
                   {loading ? 'Verifying...' : 'Verify Code'}
                 </button>
 
-                <button 
-                  type="button" 
-                  onClick={() => { setStep('send'); setOtp(Array(6).fill('')) }} 
+                <button
+                  type="button"
+                  onClick={() => { setStep('send'); setOtp(Array(6).fill('')); setMessage('') }}
                   className="w-full py-2 bg-transparent border-none text-white/50 hover:text-white text-xs sm:text-sm underline transition"
                 >
                   Change Email
                 </button>
+
+                <p className="text-center text-xs text-white/60 leading-relaxed">
+                  Check Spam or promotions if you cannot find the code in your email inbox
+                </p>
               </form>
             </div>
           </div>
         )}
 
         {message && (
-          <div className={`mt-4 p-3 rounded-xl flex items-center gap-2 border ${message.includes('Check') || message.includes('success') ? 'bg-green-500/20 border-green-500/40 text-green-200' : 'bg-red-500/20 border-red-500/40 text-red-200'}`}>
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <div className={`mt-4 p-3 rounded-xl flex items-start gap-2 border ${message.includes('Check') || message.includes('success') ? 'bg-green-500/20 border-green-500/40 text-green-200' : 'bg-red-500/20 border-red-500/40 text-red-200'}`}>
+            <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
             <p className="text-xs sm:text-sm">{message}</p>
           </div>
         )}

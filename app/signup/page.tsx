@@ -5,6 +5,9 @@ import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { validateEmail } from '@/lib/utils'
 
+const OTP_NOTICE =
+  'Check Spam or promotions if you cannot find the code in your email inbox'
+
 export default function SignupPage() {
   const router = useRouter()
   const [fullName, setFullName] = useState('')
@@ -69,9 +72,9 @@ export default function SignupPage() {
       const otpResponse = await fetch('/api/auth/send-otp', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ 
+        body: JSON.stringify({
           email,
-          type: 'signup', // 👈 Explicitly allows user creation in Supabase
+          type: 'signup', // Explicitly allows user creation in Supabase
         }),
       })
 
@@ -83,13 +86,18 @@ export default function SignupPage() {
         return
       }
 
+      const notice = otpData.message || OTP_NOTICE
+      sessionStorage.setItem('otpNotice', notice)
+      setSuccessMessage(notice)
+
       // Redirect to creating account animation page
       setTimeout(() => {
         router.push('/creating-account')
-      }, 500)
+      }, 1200)
     } catch (error) {
       console.error('[v0] Signup error:', error)
-      const errorMessage = error instanceof Error ? error.message : 'Network error. Please try again.'
+      const errorMessage =
+        error instanceof Error ? error.message : 'Network error. Please try again.'
       setGeneralError(errorMessage)
     } finally {
       setIsLoading(false)
@@ -172,8 +180,8 @@ export default function SignupPage() {
 
           {/* Terms & Conditions */}
           <p className="text-center text-white text-xs sm:text-sm mt-4 sm:mt-6 drop-shadow-lg leading-relaxed">
-            We&apos;ll send a verification code to your email. By continuing, you agree to our{' '}
-            <span className="font-semibold">terms & conditions</span>
+            We&apos;ll send a verification code to your email. {OTP_NOTICE}. By continuing, you agree to our{' '}
+            <span className="font-semibold">terms &amp; conditions</span>
           </p>
         </div>
 

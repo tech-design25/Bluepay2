@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({
       success: true,
-      message: 'Verification code sent to your email',
+      message: 'Verification code sent to your email,check your spam or promotion if you cannot find the code in your inbox',
       maskedEmail: email.replace(/(.{2})(.*)(@.*)/, '$1***$3'),
     })
   } catch (error) {

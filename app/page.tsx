@@ -26,7 +26,7 @@ export default function WelcomePage() {
       <div className="w-full max-w-sm bg-[#1a1c23] border border-white/10 rounded-3xl p-6 shadow-2xl flex flex-col items-center text-center my-auto">
         <div className="relative w-44 h-44 mb-6 rounded-2xl overflow-hidden shadow-inner border border-white/10 flex items-center justify-center bg-black">
           <Image
-            src="/3FB9F6B0-1D1D-4DFA-AEAA-6315916251DC.png"
+            src="/318720F7-ECA7-4D41-937E-6017FF45E6A3.jpeg"
             alt="MotionPay Logo"
             width={160}
             height={160}

@@ -4,6 +4,9 @@ import { useState, useRef, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { AlertCircle } from 'lucide-react'
 
+const OTP_NOTICE =
+  'Check Spam or promotions if you cannot find the code in your email inbox'
+
 export default function CreatingAccountPage() {
   const router = useRouter()
   const [otp, setOtp] = useState<string[]>(Array(6).fill(''))
@@ -11,14 +14,17 @@ export default function CreatingAccountPage() {
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
   const [fullName, setFullName] = useState('')
+  const [otpNotice, setOtpNotice] = useState(OTP_NOTICE)
 
   const inputRefs = useRef<(HTMLInputElement | null)[]>([])
 
   useEffect(() => {
     const storedEmail = sessionStorage.getItem('signupEmail')
     const storedName = sessionStorage.getItem('signupFullName')
+    const storedNotice = sessionStorage.getItem('otpNotice')
     if (storedEmail) setEmail(storedEmail)
     if (storedName) setFullName(storedName)
+    if (storedNotice) setOtpNotice(storedNotice)
   }, [])
 
   const handleOtpChange = (index: number, value: string) => {
@@ -78,7 +84,7 @@ export default function CreatingAccountPage() {
       } else {
         setMessage(data.error || 'Invalid verification code')
       }
-    } catch (err) {
+    } catch {
       setLoading(false)
       setMessage('Failed to verify code. Please try again.')
     }
@@ -92,7 +98,11 @@ export default function CreatingAccountPage() {
             Verify Your Account
           </h1>
           <p className="text-xs sm:text-sm text-white drop-shadow-lg leading-relaxed">
-            We&apos;ve sent a 6-digit verification code to <span className="font-semibold text-white">{email || 'your email'}</span>.
+            We&apos;ve sent a 6-digit verification code to{' '}
+            <span className="font-semibold text-white">{email || 'your email'}</span>.
+          </p>
+          <p className="text-xs sm:text-sm text-white/75 mt-2 leading-relaxed">
+            {otpNotice}
           </p>
         </div>
 
@@ -130,6 +140,10 @@ export default function CreatingAccountPage() {
             </button>
           </form>
         </div>
+
+        <p className="text-center text-xs text-white/60 leading-relaxed">
+          {otpNotice}
+        </p>
 
         {message && (
           <div className={`mt-4 p-3 rounded-lg flex items-center gap-2 border ${message.includes('success') || !message.includes('Invalid') ? 'bg-green-500/20 border-green-500/50 text-green-200' : 'bg-red-500/20 border-red-500/50 text-red-200'}`}>
